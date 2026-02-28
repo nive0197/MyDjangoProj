@@ -1,0 +1,23 @@
+ <div class="list-view">
+    <h2>My Favorites</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Artist</th>
+          <th>Icon</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (song of songs(); track song.id) {
+          @if (song.is_favorite) {
+            <tr>
+              <td>{{ song.title }}</td>
+              <td>{{ song.artist }}</td>
+              <td>⭐</td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>

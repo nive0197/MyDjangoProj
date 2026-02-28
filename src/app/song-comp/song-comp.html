@@ -1,0 +1,58 @@
+<div class="text-end m-3">
+  @if(isGrid() == true) {
+    <div class="btn-group">
+      <button class="btn btn-outline-primary active"><i class="bi bi-grid-fill"></i> Grid</button>
+      <button class="btn btn-outline-primary" (click)="DisplayAsList()"><i class="bi bi-list-ul"></i> List</button>
+    </div>
+  } @else {
+    <div class="btn-group">
+      <button class="btn btn-outline-primary" (click)="DisplayAsGrid()"><i class="bi bi-grid-fill"></i> Grid</button>
+      <button class="btn btn-outline-primary active"><i class="bi bi-list-ul"></i> List</button>
+    </div>
+  }
+</div>
+
+
+@if (isGrid()==true) {
+    <div class="container m-5">
+  <div class="card-grid">
+    @for (song of songs(); track song.id) {
+      <div class="song-card">
+        <img [src]="song.image_url" alt="cover">
+        <h3>{{ song.title }}</h3>
+        <p>{{ song.artist }}</p>
+        
+        <button (click)="onToggleFavorite(song)">
+          {{ song.is_favorite ? '❤️' : '🤍' }}
+        </button>
+      </div>
+    }
+  </div>
+  </div>
+}
+
+@else {
+  <div class="list-view">
+    <h2>My Favorites</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Artist</th>
+          <th>Icon</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (song of songs(); track song.id) {
+          @if (song.is_favorite) {
+            <tr>
+              <td>{{ song.title }}</td>
+              <td>{{ song.artist }}</td>
+              <td>⭐</td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+}
